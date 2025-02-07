@@ -33,14 +33,14 @@ def analyze_sentiment(text):
         print(f"Error: {response.status_code}")
         return None, None
 
-def get_sentiment_summary(score, magnitude):
-    if score > 0.8 and magnitude > 2.0:
+def get_sentiment_summary(score):
+    if score > 0.8:
         return "Positive Reviews"
-    elif score < -0.6 and magnitude > 2.0:
+    elif score < -0.6:
         return "Negative Reviews"
-    elif score == 0 and magnitude > 2.0:
+    elif score == 0:
         return "Mixed Reviews"
-    elif 0 < score <= 0.1 and magnitude < 1.0:
+    elif 0 < score <= 0.1:
         return "Neutral Reviews"
     return "Neutral Reviews"  # Default case
 
@@ -72,7 +72,7 @@ def index():
 
         # Calculate overall sentiment score
         overall_score = total_score / total_reviews if total_reviews else 0
-        overall_sentiment_summary = get_sentiment_summary(overall_score, 0)  # Assume magnitude for overall score calculation is 0
+        overall_sentiment_summary = get_sentiment_summary(overall_score)
 
         return render_template('index.html', results=results, number_of_reviews=total_reviews, overall_score=overall_score, overall_sentiment_summary=overall_sentiment_summary)
 

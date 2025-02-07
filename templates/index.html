@@ -35,27 +35,28 @@
     </style>
 </head>
 <body>
+    <h1>Customer Review Sentiment Analysis</h1>
+    <h3>Instructions: Upload your customer review file in a json format document.</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".json" required>
+        <button type="submit">Upload</button>
+    </form>
 
-<h1>Customer Review Sentiment Analysis</h1>
-
-<form method="POST">
-    <label for="text">Enter text for sentiment analysis:</label><br>
-    <textarea name="text" id="text" placeholder="Enter your text here...">{{ text if text else '' }}</textarea><br>
-    <button type="submit">Analyze</button>
-</form>
-
-{% if results %}
-    <div class="result">
+    {% if results %}
+        <h2>Number of Reviews: {{ number_of_reviews }}</h2>
         <h3>Sentiment Analysis Results:</h3>
-        {% for result in results %}
-            <div class="paragraph {% if result.score > 0 %}positive{% elif result.score < 0 %}negative{% else %}neutral{% endif %}">
-                <p><strong>Paragraph:</strong> {{ result.paragraph }}</p>
-                <p><strong>Sentiment Score:</strong> {{ result.score }}</p>
-                <p><strong>Magnitude:</strong> {{ result.magnitude }}</p>
-            </div>
-        {% endfor %}
-    </div>
-{% endif %}
-
+        <ul>
+            {% for result in results %}
+                <div class="paragraph {% if result.score > 0 %}positive{% elif result.score < 0 %}negative{% else %}neutral{% endif %}">
+                    <li>
+                        Review: {{ result.review }}<br>
+                        Sentiment Score: {{ result.score }}<br>
+                        Sentiment Magnitude: {{ result.magnitude }}
+                    </li>
+                </div>
+            {% endfor %}
+        </ul>
+        <h3>Overall Sentiment Score: {{ overall_score }}</h3>
+    {% endif %}
 </body>
 </html>

@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 load_dotenv()
 
-API_KEY=os.getenv('API_KEY')
+API_KEY = os.getenv('API_KEY')
 
 def analyze_sentiment(text):
     url = f"https://language.googleapis.com/v1/documents:analyzeSentiment?key={API_KEY}"
@@ -36,20 +36,33 @@ def analyze_sentiment(text):
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'POST':
-        text = request.form['text']
-        paragraphs = text.split('\n')  # Split text into paragraphs
-        results = []
+        file = request.files['file']
 
-        for paragraph in paragraphs:
-            if paragraph.strip():  # Avoid empty paragraphs
-                score, magnitude = analyze_sentiment(paragraph)
+        # Load and parse the JSON file
+        try:
+            reviews_data = json.load(file)
+        except Exception as e:
+            return f"Error reading file: {str(e)}", 400
+
+        results = []
+        total_score = 0
+        total_reviews = len(reviews_data)
+
+        for review in reviews_data:
+            text = review.get('review', '')  # Assuming each review has a 'review' field
+            if text:
+                score, magnitude = analyze_sentiment(text)
                 results.append({
-                    'paragraph': paragraph,
+                    'review': text,
                     'score': score,
                     'magnitude': magnitude
                 })
+                total_score += score  # Aggregate score for overall sentiment
 
-        return render_template('index.html', results=results, text=text)
+        # Calculate overall sentiment
+        overall_score = total_score / total_reviews if total_reviews else 0
+
+        return render_template('index.html', results=results, number_of_reviews=total_reviews, overall_score=overall_score)
 
     return render_template('index.html', results=None)
 

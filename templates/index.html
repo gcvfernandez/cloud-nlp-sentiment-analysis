@@ -4,42 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Review Sentiment Analysis</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        textarea {
-            width: 100%;
-            height: 200px;
-            margin-bottom: 10px;
-        }
-        .result {
-            margin-top: 20px;
-        }
-        .paragraph {
-            margin-bottom: 10px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            background-color: #f9f9f9;
-        }
-        .positive {
-            background-color: lightgreen;
-        }
-        .negative {
-            background-color: lightcoral;
-        }
-        .neutral {
-            background-color: lightgray;
-        }
-    </style>
+    <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
     <h1>Customer Review Sentiment Analysis</h1>
     <h3>Instructions: Upload your customer review file in a json format document.</h3>
     <form method="POST" enctype="multipart/form-data">
-        <input type="file" name="file" accept=".json" required>
-        <button type="submit">Upload</button>
+        <input class="upload-cta" type="file" name="file" accept=".json" required>
+        <button class="submit-cta" type="submit">Upload</button>
     </form>
 
     {% if results %}
